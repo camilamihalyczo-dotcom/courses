@@ -81,13 +81,22 @@
     .stop .kicker{color:var(--gris);transition:color .3s}
     .stop.on .kicker{color:var(--cobalto)}
 
-    /* ═════════ HERO ═════════ */
-    .hero{min-height:min(calc(100vh - 90px),860px);display:flex;align-items:center;padding:7.5rem 0 4.5rem;position:relative;isolation:isolate;overflow:hidden}
+    /* ═════════ HERO (mismo layout que el anuncio H1: foto a sangre + velo, todo centrado) ═════════ */
+    .hero{min-height:min(calc(100vh - 72px),860px);margin-top:72px;display:flex;align-items:center;justify-content:center;padding:6rem 0;position:relative;isolation:isolate;overflow:hidden;background:var(--negro);color:var(--hueso)}
+    .hero-photo{position:absolute;inset:0;z-index:-3;background:url("recursos/hero-instituto.jpg") center/cover no-repeat}
+    .hero-veil{position:absolute;inset:0;z-index:-2;background:rgba(13,13,13,.62)}
     .hero-art{position:absolute;inset:0;z-index:-1;pointer-events:none}
     .hero-art svg{width:100%;height:100%}
-    .hero h1{max-width:13.5ch}
-    .hero .lead{margin:1.75rem 0 2.25rem;max-width:46ch}
-    .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.25rem 2rem}
+    .hero-stack{width:100%;max-width:1000px;margin:0 auto;padding:0 1.5rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+    .hero h1{max-width:15ch;color:var(--hueso);text-wrap:balance}
+    .hero h1 em{color:var(--cobalto-claro)}
+    .hero-sol{margin:1.75rem auto 2.5rem;max-width:42ch;font-size:1.25rem;line-height:1.55;color:#EDEAE3;text-wrap:balance}
+    .hero-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1.25rem 2rem}
+    .hero .btn{border-color:var(--hueso);box-shadow:4px 4px 0 var(--cobalto-claro)}
+    .hero .btn:hover{box-shadow:2px 2px 0 var(--cobalto-claro)}
+    .hero .link{color:var(--hueso);text-decoration-color:var(--cobalto-claro)}
+    .hero .link:hover{color:var(--cobalto-claro)}
+    @media(max-width:1100px){.hero-art{opacity:.45}}
     .steps small{overflow-wrap:anywhere}
     .band{position:relative;z-index:2;background:var(--arena);border-top:2.5px solid var(--carbon);border-bottom:2.5px solid var(--carbon)}
     .band-in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2.5rem;padding-top:1.6rem;padding-bottom:1.6rem}
@@ -95,6 +104,7 @@
     .includes{display:flex;flex-wrap:wrap;gap:.75rem 2.25rem;list-style:none}
     .includes li{display:flex;align-items:center;gap:.55rem;font-weight:600;font-size:1rem}
     .includes svg{width:1.4rem;height:1.4rem;flex:none}
+
     @keyframes draw{to{stroke-dashoffset:0}}
     @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
     @keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(2.8);opacity:0}}
@@ -158,23 +168,18 @@
     .file small{display:block;color:var(--gris);font-size:.9375rem}
 
     .campus{margin-top:6rem;background:linear-gradient(rgba(18,18,18,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(18,18,18,.07) 1px,transparent 1px) 0 0/32px 32px,var(--arena);border:2px solid var(--carbon);padding:3rem}
-    .campus-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:2rem}
-    .campus-head h3{font-size:clamp(2rem,3.4vw,2.8rem)}
+    .campus{padding-bottom:0}
+    .campus-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:end;gap:1.5rem 2.5rem}
+    .campus-copy{padding-bottom:2.5rem}
+    .campus-copy h3{font-size:clamp(2.4rem,4.6vw,4rem);line-height:.92;margin:.9rem 0 1.1rem;text-wrap:balance}
+    .campus-copy p:not(.kicker){color:var(--gris);margin-bottom:1.4rem}
+    .campus-photo{width:100%;height:auto;mix-blend-mode:multiply}
+    .campus .mods{margin:0 -3rem;border-left:0;border-right:0;border-bottom:0}
     .mods{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--carbon);border:2px solid var(--carbon)}
     .mod{background:var(--blanco);padding:1.4rem 1.5rem}
     .mod strong{display:block;font:400 1.5rem/1 var(--display);letter-spacing:.04em;margin-bottom:.45rem}
     .mod p{font-size:1rem;color:var(--gris)}
 
-    /* ═════════ QUIÉN TE ENTRENA ═════════ */
-    .coach{display:grid;grid-template-columns:minmax(220px,340px) 1fr;gap:4rem;align-items:center}
-    .portrait{position:relative}
-    .portrait img{width:100%;aspect-ratio:1;object-fit:cover;border:2.5px solid var(--carbon);box-shadow:10px 10px 0 var(--cobalto);filter:saturate(.92)}
-    .coach h2{margin-bottom:1.5rem}
-    .coach .lead{margin-bottom:2rem}
-    .creds{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--carbon)}
-    .creds li{padding:1rem 1rem 1rem 0;border-bottom:1px solid var(--linea)}
-    .creds b{display:block;font:400 1.4rem/1.05 var(--display);letter-spacing:.04em}
-    .creds span{font-size:.9375rem;color:var(--gris)}
 
     /* ═════════ PLANES ═════════ */
     .first{display:grid;grid-template-columns:1fr auto;gap:1.5rem 2.5rem;align-items:center;background:var(--blanco);border:2.5px solid var(--carbon);box-shadow:8px 8px 0 var(--cobalto);padding:2rem 2.25rem;margin-bottom:3rem}
@@ -252,10 +257,9 @@
 
     /* ═════════ RESPONSIVE ═════════ */
     @media(max-width:1000px){
-      .how,.coach{grid-template-columns:1fr;gap:3rem}
+      .how{grid-template-columns:1fr;gap:3rem}
       .how>*,.steps li>div{min-width:0}
       .mail{position:static;max-width:560px}
-      .portrait{max-width:300px}
       .mods{grid-template-columns:repeat(2,1fr)}
       .plans.three{grid-template-columns:1fr;gap:2rem}
       .plans.three .plan{max-width:560px}
@@ -279,7 +283,8 @@
       .rail{width:28px;left:.6rem}
       .wrap{padding:0 1.1rem 0 calc(.6rem + var(--rail))}
       .block{padding:4.5rem 0}
-      .hero{padding:7rem 0 4rem;min-height:auto}
+      .hero{margin-top:64px;padding:4.5rem 0 4rem;min-height:auto}
+      .hero-sol{font-size:1.0625rem;margin:1.25rem auto 2rem}
       .hero-art{opacity:.35}
       .band-in{flex-direction:column;align-items:flex-start}
       .includes{flex-direction:column;gap:.6rem}
@@ -289,9 +294,11 @@
       .line .ico{width:2.1rem;height:2.1rem}
       .line summary::before{left:-1rem}
       .line-body{padding:0 0 1.5rem}
-      .campus{padding:1.5rem}
+      .campus{padding:1.5rem 1.5rem 0}
+      .campus-hero{grid-template-columns:1fr}
+      .campus-copy{padding-bottom:0}
+      .campus .mods{margin:0 -1.5rem}
       .mods{grid-template-columns:1fr}
-      .creds{grid-template-columns:1fr}
       .first{grid-template-columns:1fr;padding:1.5rem}
       .plans{grid-template-columns:1fr}
       .plan{padding:1.5rem}
@@ -328,7 +335,6 @@
       <ul class="nav-links" id="menu">
         <li><a href="#tracks">Tracks</a></li>
         <li><a href="#como-funciona">Cómo funciona</a></li>
-        <li><a href="#quien">Quién te entrena</a></li>
         <li><a href="#planes">Planes</a></li>
         <li><a href="#faq">Preguntas</a></li>
         <li class="only-m"><a href="https://activityblog.vercel.app/" target="_blank" rel="noopener">Acceso alumnos ↗</a></li>
@@ -347,28 +353,28 @@
 
     <!-- ═════════ HERO ═════════ -->
     <section class="hero">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-veil" aria-hidden="true"></div>
       <div class="hero-art" aria-hidden="true">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice">
           <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1420 -40V600L1400 620V860" stroke="#121212" stroke-width="2" opacity=".12"/>
-            <path d="M1445 -40V620L1425 640V860" stroke="#1C39BB" stroke-width="2" opacity=".2"/>
-            <path class="draw" pathLength="1" d="M1300 -40V420L1180 540V790" stroke="#121212" stroke-width="7"/>
-            <path class="draw d2" pathLength="1" d="M1360 -40V440L1240 560V810" stroke="#1C39BB" stroke-width="7"/>
+            <path d="M1420 -40V600L1400 620V860" stroke="#FBF9F4" stroke-width="2" opacity=".18"/>
+            <path d="M1445 -40V620L1425 640V860" stroke="#8FA3FF" stroke-width="2" opacity=".3"/>
+            <path class="draw" pathLength="1" d="M1300 -40V420L1180 540V790" stroke="#FBF9F4" stroke-width="7"/>
+            <path class="draw d2" pathLength="1" d="M1360 -40V440L1240 560V810" stroke="#8FA3FF" stroke-width="7"/>
           </g>
-          <circle class="pop" cx="1180" cy="790" r="9" fill="#FBF9F4" stroke="#121212" stroke-width="5"/>
-          <circle class="pop" cx="1240" cy="810" r="14" fill="#1C39BB"/>
-          <circle class="ring" cx="1240" cy="810" r="14" fill="none" stroke="#1C39BB" stroke-width="3"/>
+          <circle class="pop" cx="1180" cy="790" r="9" fill="#0D0D0D" stroke="#FBF9F4" stroke-width="5"/>
+          <circle class="pop" cx="1240" cy="810" r="14" fill="#8FA3FF"/>
+          <circle class="ring" cx="1240" cy="810" r="14" fill="none" stroke="#8FA3FF" stroke-width="3"/>
         </svg>
       </div>
-      <div class="wrap">
-        <p class="kicker">Clases 1 a 1 online · para tu trabajo</p>
-        <h1 style="margin-top:1.25rem">El inglés que no te enseñó el <em>instituto.</em></h1>
-        <p class="lead">Entrenás el inglés de tus reuniones, entrevistas y code reviews, con una ruta armada para tu rol. Después de cada clase te llega todo al mail, y entre clases practicás en tu propio campus web.</p>
+      <div class="hero-stack">
+        <h1>Aprendé el inglés que no te enseñó el <em>instituto.</em></h1>
+        <p class="hero-sol">Clases 1&nbsp;a&nbsp;1 con situaciones reales de tu trabajo: reuniones, entrevistas y code reviews.</p>
         <div class="hero-cta">
           <a class="btn" href="#agenda">Agendá tu nivelación · 30 min sin cargo</a>
           <a class="link" href="#tracks">Ver los 8 tracks</a>
         </div>
-
       </div>
     </section>
 
@@ -495,9 +501,14 @@
         </div>
 
         <div class="campus">
-          <div class="campus-head">
-            <h3>Activity Blog, <em>tu campus.</em></h3>
-            <a class="link" href="https://activityblog.vercel.app/" target="_blank" rel="noopener">Acceso alumnos ↗</a>
+          <div class="campus-hero">
+            <div class="campus-copy">
+              <p class="kicker">Activity Blog · tu campus</p>
+              <h3>Inglés pensado para tu <em>carrera.</em></h3>
+              <p>Entre clases practicás en tu campus web, con ejercicios armados a partir de tu track y de lo que trabajamos en clase.</p>
+              <a class="link" href="https://activityblog.vercel.app/" target="_blank" rel="noopener">Acceso alumnos ↗</a>
+            </div>
+            <img class="campus-photo" src="recursos/campus-carrera.jpg" alt="Tres estudiantes practican juntas con un libro y un cuaderno" width="1080" height="650" loading="lazy">
           </div>
           <div class="mods">
             <div class="mod"><strong>Sentence Builder</strong><p>Armás estructuras complejas sin traducir en la cabeza.</p></div>
@@ -511,32 +522,10 @@
       </div>
     </section>
 
-    <!-- ═════════ 03 QUIÉN TE ENTRENA ═════════ -->
-    <section class="block" id="quien" data-stop>
-      <div class="wrap">
-        <div class="stop"><span class="kicker">Parada 03 · Quién te entrena</span></div>
-        <div class="coach">
-          <div class="portrait"><img src="recursos/camila-mihalyczo.jpg" alt="Camila Mihalyczo" width="400" height="400" loading="lazy"></div>
-          <div>
-            <h2>Hola, soy <em>Camila.</em></h2>
-            <p class="lead">Soy tutora de inglés (C1, bilingüe) y estudiante avanzada de Artes Multimediales en la UNA. Desde 2018 trabajo en la comunidad educativa del Ministerio de Educación de la Ciudad, y diseñé Activity Blog, el campus donde practicás entre clases. Planifico cada track con objetivos claros y con las situaciones de tu trabajo, no con ejercicios de manual.</p>
-            <ul class="creds">
-              <li><b>Inglés C1 · bilingüe</b><span>Oxford Language Institute</span></li>
-              <li><b>Cambridge First (FCE)</b><span>Certificación internacional</span></li>
-              <li><b>TELF nivel 6</b><span>Certificación de inglés</span></li>
-              <li><b>Preply e italki</b><span>Tutora en ambas plataformas</span></li>
-              <li><b>Ministerio de Educación</b><span>Comunidad educativa GCBA, desde 2018</span></li>
-              <li><b>Activity Blog</b><span>Diseño de la plataforma de práctica</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═════════ 04 PLANES ═════════ -->
+    <!-- ═════════ 03 PLANES ═════════ -->
     <section class="block" id="planes" data-stop>
       <div class="wrap">
-        <div class="stop"><span class="kicker">Parada 04 · Planes</span></div>
+        <div class="stop"><span class="kicker">Parada 03 · Planes</span></div>
         <div class="sec-head"><h2>Planes claros, <em>sin letra chica.</em></h2><p class="lead">Un entrenamiento individual, armado para tus objetivos laborales, técnicos y académicos. Valores en pesos argentinos (ARS).</p></div>
 
         <div class="first">
@@ -571,7 +560,7 @@
             <div class="price"><strong>$170.000</strong><span>/ mes</span><s>$200.000</s></div>
             <span class="save">8 clases · $21.250 cada una en vez de $25.000</span>
             <ul><li>2 clases por semana de 60 min</li><li>Simulacros, code reviews y práctica de debate</li><li>Class Kit prioritario con seguimiento de tu progreso</li><li>Acceso completo a Activity Blog</li><li>Corrección asíncrona de ensayos, entregas o presentaciones</li></ul>
-            <a class="link plan-cta" href="https://wa.me/541151268940?text=Hola%20Camila!%20Quiero%20consultar%20por%20el%20plan%20intensivo%20de%20Track%20English" target="_blank" rel="noopener">Consultá el plan intensivo&nbsp;↗</a>
+            <a class="link plan-cta" href="https://wa.me/541151268940?text=Hola!%20Quiero%20consultar%20por%20el%20plan%20intensivo%20de%20Track%20English" target="_blank" rel="noopener">Consultá el plan intensivo&nbsp;↗</a>
           </article>
         </div>
         <p class="muted plan-note">Los planes mensuales tienen 15% de descuento pagando el mes por adelantado.</p>
@@ -588,10 +577,10 @@
       </div>
     </section>
 
-    <!-- ═════════ 05 FAQ ═════════ -->
+    <!-- ═════════ 04 FAQ ═════════ -->
     <section class="block" id="faq" data-stop>
       <div class="wrap">
-        <div class="stop"><span class="kicker">Parada 05 · Preguntas</span></div>
+        <div class="stop"><span class="kicker">Parada 04 · Preguntas</span></div>
         <div class="sec-head"><h2>Antes de <em>empezar.</em></h2></div>
         <div class="faq">
           <details><summary>¿Qué nivel necesito para empezar?</summary><p>Trabajamos desde niveles iniciales (A1–A2) hasta avanzados (C1) que quieren pulir la diplomacia corporativa. En la nivelación vemos tu punto de partida.</p></details>
@@ -603,7 +592,7 @@
       </div>
     </section>
 
-    <!-- ═════════ 06 AGENDA (destino de la ruta) ═════════ -->
+    <!-- ═════════ 05 AGENDA (destino de la ruta) ═════════ -->
     <section class="block dest" id="agenda" data-stop data-end>
       <div class="wrap">
         <div class="stop"><span class="kicker">Llegada · Tu nivelación</span></div>
