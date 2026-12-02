@@ -164,7 +164,8 @@
     .file{display:flex;gap:.9rem;align-items:center;padding:.85rem 0;border-top:1px solid var(--linea)}
     .file b{font:700 .75rem var(--mono);letter-spacing:.08em;border:2px solid var(--carbon);background:var(--arena);padding:.3rem .5rem;flex:none}
     .file.url b{background:var(--cobalto);border-color:var(--cobalto);color:#fff}
-    .file span{font-size:1rem;line-height:1.4}
+    .file span{font-size:1rem;line-height:1.4;font-weight:600;min-width:0;overflow-wrap:anywhere}
+    .file small{font-weight:400}
     .file small{display:block;color:var(--gris);font-size:.9375rem}
 
     .campus{margin-top:6rem;background:linear-gradient(rgba(18,18,18,.07) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,rgba(18,18,18,.07) 1px,transparent 1px) 0 0/32px 32px,var(--arena);border:2px solid var(--carbon);padding:3rem}
@@ -205,6 +206,7 @@
     .badge{position:absolute;top:-.85rem;left:1.5rem;background:var(--cobalto);color:#fff;font:700 .75rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:.45rem .7rem;border:2px solid var(--carbon)}
     .plans.three .plan h3{font-size:2rem}
     .plans.three .price strong{font-size:3rem}
+    .more{display:none;align-self:flex-start;margin:1rem 0 1.25rem;background:none;border:0;padding:.2rem 0;text-decoration:underline;text-decoration-color:var(--cobalto);text-decoration-thickness:2px;text-underline-offset:.35em;font:700 .8125rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--carbon);cursor:pointer;min-height:44px}
     .plan-note{margin-top:1.25rem;font-size:1rem}
     .extras{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:2.5rem}
     .extras h4{font:400 1.5rem/1 var(--display);letter-spacing:.04em;margin-bottom:.4rem}
@@ -286,8 +288,13 @@
       .hero{margin-top:64px;padding:4.5rem 0 4rem;min-height:auto}
       .hero-sol{font-size:1.0625rem;margin:1.25rem auto 2rem}
       .hero-art{opacity:.35}
-      .band-in{flex-direction:column;align-items:flex-start}
-      .includes{flex-direction:column;gap:.6rem}
+      .band{background:var(--negro);color:var(--hueso);border-top:1px solid #2a2a2a;border-bottom:2.5px solid var(--carbon)}
+      .band-in{flex-direction:column;align-items:center;text-align:center;padding:1.75rem 1.25rem 2rem}
+      .band .kicker{color:var(--cobalto-claro)}
+      .includes{flex-direction:column;align-items:flex-start;gap:.7rem;text-align:left}
+      .includes svg path:first-child{stroke:var(--hueso)}
+      .includes svg path:nth-child(2){stroke:var(--cobalto-claro)}
+      .includes svg circle{fill:var(--cobalto-claro)}
       .sec-head{grid-template-columns:1fr}
       .line summary{grid-template-columns:2.4rem 1fr auto;gap:.75rem}
       .line .code{display:none}
@@ -298,10 +305,17 @@
       .campus-hero{grid-template-columns:1fr}
       .campus-copy{padding-bottom:0}
       .campus .mods{margin:0 -1.5rem}
+      .campus-photo{width:calc(100% + 3rem);max-width:none;margin:0 -1.5rem}
       .mods{grid-template-columns:1fr}
       .first{grid-template-columns:1fr;padding:1.5rem}
       .plans{grid-template-columns:1fr}
       .plan{padding:1.5rem}
+      .more{display:inline-block}
+      .plan:not(.open) .freq,.plan:not(.open) ul{display:none}
+      .plan:not(.open) .price{margin-top:.75rem}
+      .plan.open .more{margin-bottom:0}
+      .plan.open ul{margin-bottom:.25rem}
+      .plan .plan-cta{margin-top:.25rem}
       .dest-steps{grid-template-columns:1fr;gap:1.25rem}
       .cal iframe{height:640px}
       .foot-top{grid-template-columns:1fr}
@@ -493,9 +507,9 @@
             <div class="mail-in">
               <p class="mail-from">De: Track English Studio<br>Para: vos</p>
               <p class="mail-subj">[CLASS KIT] Session #04 — Pull Requests Diplomacy &amp; Feedback</p>
-              <div class="file"><b>PDF</b><span>presentation_deck_v4.pdf<small>La presentación de la clase.</small></span></div>
-              <div class="file"><b>PDF</b><span>custom_glossary_engineering.pdf<small>Palabras de la clase + notas de pronunciación.</small></span></div>
-              <div class="file url"><b>URL</b><span>activityblog.vercel.app<small>Tus ejercicios de la semana.</small></span></div>
+              <div class="file"><b>PDF</b><span>Presentación de la clase<small>Las slides de la sesión, en PDF.</small></span></div>
+              <div class="file"><b>PDF</b><span>Glosario personalizado<small>Palabras de la clase + notas de pronunciación.</small></span></div>
+              <div class="file url"><b>URL</b><span>Ejercicios en Activity Blog<small>Tus ejercicios de la semana.</small></span></div>
             </div>
           </article>
         </div>
@@ -543,6 +557,7 @@
             <p class="freq">Para algo puntual: una entrevista técnica, una revisión urgente de portfolio o una presentación.</p>
             <div class="price"><strong>$25.000</strong><span>/ hora</span></div>
             <ul><li>60 minutos 1 a 1 en vivo</li><li>Zero Note-Taking: no tomás apuntes en clase</li><li>Class Kit personalizado a tu mail</li><li>Acceso temporal a Activity Blog</li></ul>
+            <button type="button" class="more" aria-expanded="false">+ info</button>
             <a class="link plan-cta" href="#agenda">Agendá una sesión puntual</a>
           </article>
           <article class="plan featured">
@@ -552,6 +567,7 @@
             <div class="price"><strong>$85.000</strong><span>/ mes</span><s>$100.000</s></div>
             <span class="save">4 clases · $21.250 cada una en vez de $25.000</span>
             <ul><li>1 clase por semana de 60 min</li><li>Enfoque 100% personalizado: tech, data, business, exámenes o sprints</li><li>Class Kit completo con notas fonéticas y correcciones</li><li>Acceso ilimitado a Activity Blog</li><li>Soporte asíncrono para dudas entre clases</li></ul>
+            <button type="button" class="more" aria-expanded="false">+ info</button>
             <a class="btn plan-cta" href="#agenda">Agendá tu nivelación</a>
           </article>
           <article class="plan">
@@ -560,6 +576,7 @@
             <div class="price"><strong>$170.000</strong><span>/ mes</span><s>$200.000</s></div>
             <span class="save">8 clases · $21.250 cada una en vez de $25.000</span>
             <ul><li>2 clases por semana de 60 min</li><li>Simulacros, code reviews y práctica de debate</li><li>Class Kit prioritario con seguimiento de tu progreso</li><li>Acceso completo a Activity Blog</li><li>Corrección asíncrona de ensayos, entregas o presentaciones</li></ul>
+            <button type="button" class="more" aria-expanded="false">+ info</button>
             <a class="link plan-cta" href="https://wa.me/541151268940?text=Hola!%20Quiero%20consultar%20por%20el%20plan%20intensivo%20de%20Track%20English" target="_blank" rel="noopener">Consultá el plan intensivo&nbsp;↗</a>
           </article>
         </div>
@@ -713,6 +730,10 @@
     addEventListener('load', build);
     if ('ResizeObserver' in window) new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(build, 100); }).observe(main);
   })();
+  document.querySelectorAll('.plan .more').forEach((b) => b.addEventListener('click', () => {
+    const open = b.closest('.plan').classList.toggle('open');
+    b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '− info' : '+ info';
+  }));
   </script>
 </body>
 </html>
